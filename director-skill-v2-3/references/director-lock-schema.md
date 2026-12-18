@@ -2,6 +2,8 @@
 
 输出只描述导演决策，不写任何模型的最终提示词。`DIRECTOR_LOCK v1` 是合同族名称，`version` 记录兼容版本。使用 Markdown 表格或 YAML 均可，但字段不得省略。
 
+[顶层](#顶层) · [每镜字段](#每镜字段) · [最终对账](#最终对账) · [分秒摄影与交接](#分秒摄影与交接)
+
 ## 顶层
 
 ```yaml
@@ -79,7 +81,7 @@ director_book:
 
 `audience_state_A/B` 与 `primary_visual_anchor` 继续使用原字段；扩展只承载一句话构思所需的意义、终态、行为和认知决定，不复制逐镜动作或创建新合同版本。缺依据的动机、前史、关系或代价保持未知；导演提案须与用户事实分开。已锁定的 `SCRIPT_LOCK`、产品真值和商业证明要求优先于提案。
 
-向 `$prompt-skill-v3-2` 交接时，编译器可以压缩措辞或映射为模型语法，但不能替换 `central_proposition`、`final_proof_image`、`behavior_vocabulary` 的保持/变化边界、`information_permission` 的知情顺序或任何锁定事实；不能自行补齐缺失的导演决定。扩展与原有镜头、声音、静音或事实锁冲突时退回导演层修正，不由编译器裁决。
+向 `$prompt-skill-v3-2` 交接时，编译器按目标模型语法完整传递导演决定，不能替换 `central_proposition`、`final_proof_image`、`behavior_vocabulary` 的保持/变化边界、`information_permission` 的知情顺序或任何锁定事实；不能自行补齐缺失的导演决定。扩展与原有镜头、声音、静音或事实锁冲突时退回导演层修正，不由编译器裁决。
 
 ## 每镜字段
 
@@ -173,7 +175,18 @@ total_timing_check:
 
 三个数量不得互相替代。一个生成单元可以服务一个镜头，也可以在导演明确许可时为若干相邻镜头提供连续素材，所以必须用 `shot_ids` 明示归属。`lock_status: locked` 只在时间轴连续、每镜满足最低时长、剧情事实未变、所有生成单元都有 `start_state → current_action → endpoint`、四条时间轨与串行转换证据、主视觉锚点有明确终态、静音测试有真实结论时使用。
 
+## 分秒摄影与交接
+
+保持原有 1.3 字段名、类型和层级。用已有字段标注同一组时点，不新建平行的正式合同。
+
+- `camera.shot_size` 写起幅与落幅的主体、范围及景别，中途变化标时点。`path` 写运镜名称、方向和幅度，`start_trigger` 写触发动作与时间，`speed_phase` 写启动、运行、减速与停稳区间，`endpoint` 写落幅。固定时明确 STATIC 和保持范围。
+- `focus_subject_and_transition` 标焦点起止对象、触发与时间。与 `blocking`、`dialogue`、`sound`、`edit` 共用时间基准。未测数值标建议。
+- 对应生成单元在 `camera_contract` 保留该段的景别、运镜及焦点决定。分段时说明局部零点对应的全片时码。`camera_track` 记录时长和依据，单独填写秒数不能算摄影决定齐全。
+- 人类可读的详细导演稿按 [每镜二十项](blocking-camera.md#每镜二十项) 展开。对应到既有字段时，01–05 来自 `shot_id/program_time`、`story_function/audience_delta`、场景与道具、`blocking.start/end`，06–11 来自 `camera`，12–17 来自 `blocking/performance/dialogue/lighting/sound`，18 同步上述决定与 `timing`，19–20 由 `edit/continuity/mute_view_test` 和风险项确定。全片共享定义按镜落实。序号是可见稿的排版，不增加合同字段。
+
 ## 简例
+
+以下为不含具体时长的局部字段示范。按正式合同交接时仍需补齐所有字段与可执行时码。
 
 剧本事实：“她递出辞职信；领导没有接；她把信放在桌上离开。”导演可以决定领导以沉默拖延、她先保持礼貌再停止等待、镜头在两人距离改变时收紧；不得改成领导批准、撕信或追出去。
 
@@ -192,8 +205,17 @@ blocking:
   motion: 她是唯一移动者；领导保持坐姿
   end: 信留在桌面，她退出双方共享空间
 camera:
-  movement_reason: 她的行为从请求变为决定时，观众需要看清权力转移
-  endpoint: 停在她离开后仍留在两人之间的信
+  shot_size: 双人中景到桌上信封特写
+  lens_and_distance: 常规透视，机位从桌侧两步外移至桌边，近端对焦距离待实测
+  height_angle: 坐姿眼高，行进中逐步俯向桌面
+  position_orientation: 桌侧正对两人之间的空隙
+  composition_depth: 她在左，领导在右，信封始终在两人之间
+  focus_subject_and_transition: 对准伸出的信，落桌时随信下移，移近时持续跟焦
+  movement_reason: 留在原地的信明确表明她已作出决定
+  start_trigger: 信落桌、手指松开后才向前
+  path: 沿桌面中线推进，微俯保持信封居中
+  speed_phase: 递信与等待时固定，松手后缓推，接近桌边减速
+  endpoint: 信封停在画面中央，离开声仍可听见
 ```
 
 ## 1.3 商业扩展与兼容

@@ -1,11 +1,13 @@
 ---
 name: director-skill-v2-3
-description: Use when a one-line central idea, theme, creative intent (一句话中心思想、主题命题、创作意图), script, storyboard brief, commercial, short video, brand film, music video, or narrative scene needs visual directing, shot design, performance, blocking, camera, light, sound, editing, duration planning, or a DIRECTOR_LOCK v1 before prompt compilation.
+description: Direct a one-line idea, locked script, commercial, short video, music video or narrative scene. Use for 导演、导演稿、逐镜脚本、分镜设计、景别与运镜、调度、表演、分秒时间轴、光声剪辑, or DIRECTOR_LOCK v1 before prompt compilation. Coordinate shot scale, camera movement, focus, action and sound for every beat.
 ---
 
 # 导演 Skill V2.3
 
 版本：2.3。技能调用名为 `director-skill-v2-3`；合同族仍为 `DIRECTOR_LOCK v1`，输出使用 Codex 兼容结构 1.3。
+
+[任务边界](#任务边界) · [读懂脚本](references/expression-design.md#已有脚本先读懂再导演) · [输入与事实锁](#输入与事实锁) · [按需读取](#按需读取) · [导演工作流](#导演工作流) · [每镜二十项](references/blocking-camera.md#每镜二十项) · [输出规则](#输出规则)
 
 ## 任务边界
 
@@ -19,7 +21,9 @@ description: Use when a one-line central idea, theme, creative intent (一句话
 
 ## 输入与事实锁
 
-先判断输入模式；已锁定的事实优先于输入长短：
+**手上有脚本时，第一步是通读并理解脚本想表达的核心意思。** 已有剧本、口播、旁白、脚本草稿或带剧情的分镜都先走 [已有脚本先读懂再导演](references/expression-design.md#已有脚本先读懂再导演)。结合上下文与结尾，说清核心意思、原文依据和观众如何理解这件事，完成后再拆镜、定表演、选景别和安排运镜。即使用户只要求导演其中一镜，也先结合手头可用的上下文。
+
+按手头材料区分输入模式。已经确定的事实优先于输入长短。
 
 - `ONE_LINE_INTENT`：一句意义、主题、感受或创作命题，尚无完整锁定剧情。读取 [one-line-intent.md](references/one-line-intent.md)；推导的人物、场景和事件明确写为导演提案，不当作用户事实。
 - `LOCKED_SCRIPT`：已有锁定脚本、对白或事件顺序，逐项冻结不可改变事实。即使只有“她打开门，却决定不走”一句，也只补导演执行；原因、身份、关系、前史与代价未给定时保持未知，不按主题扩写。
@@ -30,18 +34,20 @@ description: Use when a one-line central idea, theme, creative intent (一句话
 
 ## 按需读取
 
-- 所有导演任务：读取 [expression-design.md](references/expression-design.md)；设计镜头或给导演思路时读取 [blocking-camera.md](references/blocking-camera.md)。
-- 时间规划：[timing-contract.md](references/timing-contract.md)；空间、物理动词、重复或纵深双线：[visual-directing-methods-v1.md](references/visual-directing-methods-v1.md)。
+- 所有导演任务读取 [expression-design.md](references/expression-design.md)。设计镜头或给导演思路时读 [blocking-camera.md](references/blocking-camera.md)。读懂已有脚本后，交付导演稿、逐镜脚本、分镜或单镜执行时，按该篇 [每镜二十项](references/blocking-camera.md#每镜二十项) 准备逐镜模板，再读 [timing-contract.md](references/timing-contract.md) 与 [continuity-qc.md](references/continuity-qc.md)，交付前检查实际给用户的稿件。
+- 单独核算时长也读时长规则。设计空间、物理动词、重复或纵深双线时读 [visual-directing-methods-v1.md](references/visual-directing-methods-v1.md)。
 - 人物、情绪或口播表演：[acting-performance.md](references/acting-performance.md)；镜头功能、声音、剪辑或无对白表达：[dramaturgy-editing.md](references/dramaturgy-editing.md)。
-- 多镜头、跨段、续拍或返工：[continuity-qc.md](references/continuity-qc.md)；复杂接触、表演与制作分工：[execution-methods.md](references/execution-methods.md)。
+- 跨段、续拍或返工也读连续性检查。复杂接触、表演与制作分工读 [execution-methods.md](references/execution-methods.md)。
 - 商业主张、KOC 插片或多页面/多产品：[commercial-proof-contract.md](references/commercial-proof-contract.md)。
 - 正式合同或提示词编译交接：[director-lock-schema.md](references/director-lock-schema.md)；案例适用条件与学习边界：[learned-methods.md](references/learned-methods.md)。
 
 ## 导演工作流
 
-主线是：`具体感受/问题 → 可感知的关系 → 行为或视听组织 → 观察位置与信息范围 → 声音与剪辑完成感受`。后一步落实前一步；执行不成立时回改导演选择。以下为思考顺序，不要求逐项向用户朗读；简短概念和执行型单镜按实际需要压缩。
+主线是：`具体感受/问题 → 可感知的关系 → 行为或视听组织 → 观察位置与信息范围 → 声音与剪辑完成感受`。后一步落实前一步；执行不成立时回改导演选择。逐镜呈现每一项导演决定和理由，让读者看清摄影与动作的时间关系。
 
-### 1. 意义层：解释原句并建立授权边界
+### 1. 明确核心表达与创作边界
+
+有脚本时以第一步的解读为依据，先确认整篇想传达什么，再明确各段分别让观众看到、听到或感受到什么。有意留白就保留留白。若某个镜头设计会改变原意，回到脚本修正设计。
 
 保留原句或简报的判断，写清观众 `audience_state_A → 通过什么可感知变化 → audience_state_B`。例如“旁观忙碌 → 认出人物正在失去控制”，不用“高级、治愈、有感染力、电影感”等结果词代替决定。声音主导时，变化可以来自声音与稳定画面的关系。
 
@@ -75,7 +81,9 @@ description: Use when a one-line central idea, theme, creative intent (一句话
 
 先锁调度中的起止、主要移动、视线与距离权力变化。用任务、道具位置和空间条件引出行为，不因“画面需要”随意走位；动作依据获授权的目标、阻力或既定执行条件。实拍可在起止、事实与安全边界内保留反应差异；生成方案写明确的主要动作与终态，不把即兴解释成随机变化。重量通过受力和后果体现，只有表达需要时才设计失误。
 
-**摄影执行字段**：观察者视点；机位位置/高度/朝向；景别、透视与机距；前中后景构图；运动方式/路径/触发/节奏/起止画框；焦点对象与转焦时机。每次运动说明信息、情绪、感官或联想依据，不限于跟随动作。固定镜写 `STATIC`、保持的画框与焦点及为何保持，不能用空白运镜代替。数值未测试时标为建议值或用相对尺度，不伪造器材实测。
+**逐镜摄影**　每镜明列「起幅景别与主体 → 落幅景别与主体」「运镜方式」「焦点」。写清机位高度、朝向、俯仰、机距与透视、景深、构图与光向。器材参数用建议值或相对尺度。移动镜头写动机、触发、方向、路径、幅度、速度变化、停稳条件和终框。固定镜写“固定（STATIC）”、保持画框的理由及焦点。区分相机运动、焦点变化、画内运动与剪辑。
+
+**同步时间轴**　按可见变化拆拍。在同一行写起止时码、当拍景别、运镜、焦点、人物与道具动作、表演、声音及切点。用动作、话音或视线标出同步关系。时长核算中的摄影机运动秒数只用于估时。禁止用它代替景别和运镜设计。
 
 摄影理由连接表达支点：从这里看能知道什么、暂不知道什么、与主体有什么关系；移动后改变什么，终框如何完成它。画外声音须核对声源路线与可见范围，不能使按路线必然入画的人物同时不可见。
 
@@ -84,6 +92,8 @@ description: Use when a one-line central idea, theme, creative intent (一句话
 复杂调度、动作、特效、多人物、多镜头或多个生成单元时，把预演作为第一次剪辑：用合适的走位排演、简图、粗剪或 animatic 检查连接，移除不增加信息、压力、关系或感受且有权修改的节拍；锁定内容只报告冗余与冲突，不自行删除。简单单镜不强制制作 animatic。
 
 ### 5. 验收层：表达、时长、资源、连续性与静音检查
+
+逐个镜号按 [每镜二十项](references/blocking-camera.md#每镜二十项) 检查会交到用户手中的详细稿。核对内容及相邻镜头，不只数标题。按 [交付前逐镜复看文字稿](references/continuity-qc.md#交付前逐镜复看文字稿) 修复缺项与矛盾。同一镜内分拍不算切镜。
 
 逐镜核对表达任务、锚点与节拍终态是否成立。必须做**静音观看检查**：关闭对白、旁白和音乐，检查核心状态、适用的人物目标/阻力/关系是否仍可读，列出仅由声音提供的信息；画面失效时修复动作、空间、锚点或终态，不增加解释字幕。结果记 `pass`、`partial` 或 `fail`；方案阶段写预判，只有看片才能写成片验收。声音主导或声画对位应说明静音后有意丢失什么，`partial` 不自动淘汰成立的视听表达。隐喻另查关联与主要误读，未经盲看不声称观众已经读懂。
 
@@ -97,15 +107,18 @@ description: Use when a one-line central idea, theme, creative intent (一句话
 
 ## DIRECTOR_LOCK v1
 
-正式合同或提示词编译交接使用 schema 中唯一的权威合同：包含事实与授权、观众变化和视觉命题、规则与节拍、表演调度及各视听轨与静音检查、时长证据、生成单元、连续性、资源风险、禁止项及唯一版本/ID。适用的一句话字段沿用上述定义；下游可以压缩语言，不能改变合同决定，导演层冲突须退回本 Skill 修正。
+正式合同或提示词编译交接使用 schema 中唯一的权威合同：包含事实与授权、观众变化和视觉命题、规则与节拍、表演调度及各视听轨与静音检查、时长证据、生成单元、连续性、资源风险、禁止项及唯一版本/ID。适用的一句话字段沿用上述定义。下游保留全部已定导演决策，导演层冲突须退回本 Skill 修正。
 
 只有事实未变、时间轴可执行、每拍有终态、连续性完整且风险已显式记录，才写 `lock_status: locked`；否则写 `blocked` 并列冲突与最小修正。`lock_status` 不是 `locked` 时不得进入提示词编译。
 
 ## 输出规则
 
-- 导演思路或 treatment：给表达目标、方法映射、关键画面/节拍、摄影策略、声音剪辑与取舍；摄影策略覆盖演出层的摄影字段，可用连贯文字，无需技术表。用户只要概念一句话时按要求缩短。
-- 用“为何让观众这样感到/发现 → 画面与声画如何做到 → 停在哪里完成”的关系组织内容，将实际执行决定写入句子。简洁时压缩理论解释，保留执行决定，可用表格但不机械复读句式。
-- 逐镜方案：每镜给时码与表达任务、节拍起止、演出层完整摄影字段、调度及光声剪辑；内容不能只在隐藏合同中。共享摄影可引用明确基线并写本镜差量。另给表达可读性与素材边界，未拍/未生成时标为方案判断。
+- 有脚本的完整导演稿在第一个镜号前给出一次「脚本核心理解」，用原文中的具体细节解释判断，再说明这会影响哪个关键镜头。随后直接展开每镜二十项。该段属于全片层面，不占镜号，不改变镜内编号，也不增加片中台词、片长或确认步骤。用户明确限定输出时按指定格式交付，读本步骤仍先完成。
+
+- 导演思路或 treatment：给表达目标、方法映射、关键画面/节拍、摄影策略、声音剪辑与取舍；摄影策略覆盖演出层的摄影字段。
+- 用“为何让观众这样感到/发现 → 画面与声画如何做到 → 停在哪里完成”的关系组织内容，将实际执行决定写入句子。
+- “导演一下”、导演执行稿、逐镜脚本或分镜默认按 [每镜二十项](references/blocking-camera.md#每镜二十项) 展开。每镜 01–20 项逐条具名呈现，含单镜、插镜和尾镜。每项写本镜具体决定。第 18 项另附分秒同步时间轴，前后还要呈现第 01–17、19、20 项。无适用动作要说明原因，不为填表添加剧情。未拍时标明预估时码与静音预判。
+- 用户明确只要选题、梗概、纯口播、单项设计或指定其他格式时，按当次要求输出。
 - 普通思路和逐镜方案不附完整合同、不声称正式锁定。用户要正式合同才对外交付完整 `DIRECTOR_LOCK v1`；只要最终模型提示词时，按任务边界走内部锁与编译交接。
 
 来源、修改说明与许可证见 [provenance.md](references/provenance.md) 和 [upstream-licenses.md](references/upstream-licenses.md)。
