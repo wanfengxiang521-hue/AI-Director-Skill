@@ -1,46 +1,30 @@
-# AI 导演 Skill
+# AI 导演 Skill V2.3
 
-同一仓库保留两个可独立安装的导演 Skill 版本。V2.2 是冻结的稳定基线；V2.3 是当前推荐版本，新增从一句话中心思想发展导演方案的完整入口。
+把一句创作意图、已有脚本或分镜草稿转成可执行的逐镜导演稿。仓库提供 [director-skill-v2-3](director-skill-v2-3/) 一个安装目录，调用名为 `$director-skill-v2-3`。
 
-## 版本选择
+## 从脚本到分镜
 
-| 版本 | 调用名 | 适合场景 | 状态 |
-| --- | --- | --- | --- |
-| [V2.2](director-skill-v2-2/) | `$director-skill-v2-2` | 已有脚本、分镜或表达简报，需要调度、摄影、光声、剪辑及导演锁定 | 冻结，可直接安装与回退 |
-| [V2.3](director-skill-v2-3/) | `$director-skill-v2-3` | 包含 V2.2 能力，并支持从一句中心思想、主题命题或创作意图发展完整导演方案 | 当前推荐版本 |
+有脚本时，先通读全文，结合结尾、台词和动作说明脚本的核心意思，以及观众应该在哪一刻看懂什么。只有一句创作意图时，从结尾需要呈现的画面反推开场，并区分已知事实与导演提案。
 
-V2.3 增加 `ONE_LINE_INTENT`：先区分用户事实与导演提案，建立意义合同和授权边界，再由最终证明画面反推开场，形成主视觉锚点、行为词典、信息权限和 3–5 个策略节拍，最后落实到表演、调度、摄影、光色、声音、剪辑、时长、连续性与验收。
+详细分镜按[每镜二十项](director-skill-v2-3/references/blocking-camera.md#每镜二十项)展开。景别变化、机位与拍摄角度、焦段与景深、运镜路径与动机、人物调度和表演分别说明。第 18 项用分秒时间轴对齐动作、摄影、焦点和声音。交付前逐镜复查切点与连续性。
 
 ## 安装
 
-只复制你要使用的完整版本目录到 Codex skills 目录，保留目录内部的 `SKILL.md`、`agents/` 和 `references/` 相对结构。通常的安装位置是 `~/.codex/skills/`。
+将完整的 [director-skill-v2-3](director-skill-v2-3/) 文件夹复制到 `~/.codex/skills/`，保留 `SKILL.md`、`agents/` 和 `references/` 的相对位置。安装后入口文件应位于 `~/.codex/skills/director-skill-v2-3/SKILL.md`。
 
-安装 V2.2：
+## 使用示例
 
-```text
-~/.codex/skills/director-skill-v2-2/
-```
+**已有脚本**
 
-安装 V2.3：
+> 使用 $director-skill-v2-3 导演下面的脚本。保留原台词和事件顺序，先说明核心意思，再给出逐镜导演稿，写清观众在哪一刻看见关键证据。
 
-```text
-~/.codex/skills/director-skill-v2-3/
-```
+**只有一句创作意图**
 
-两个版本可以同时安装，并分别通过 `$director-skill-v2-2` 和 `$director-skill-v2-3` 调用。不要把仓库根目录整体当作一个 Skill 安装，因为根目录只负责版本导航。
+> 使用 $director-skill-v2-3，把“她终于敢在一桌人面前说出自己的选择”拍成一段 30 秒的无对白短片。
 
-## 示例
+## 参考资料
 
-V2.2：
-
-> 使用 $director-skill-v2-2，为这个锁定脚本设计可执行的逐镜导演方案，不改变剧情事实。
-
-V2.3：
-
-> 使用 $director-skill-v2-3，把“真正的自由不是逃离，而是不再害怕留下”导演成一个三分钟无对白短片。
-
-## 验证边界
-
-两个版本分别执行 Skill 结构和内部引用检查。方法文档与方案级验证不代表实际视频生成、实拍可行性、观众理解或商业效果已经通过成片验收。
-
-本仓库的版本拆分保留既有 Git 历史；V2.2 来自升级前的真实基线，不由 V2.3 反向改写。
+- [导演工作流](director-skill-v2-3/SKILL.md)
+- [脚本理解和表达设计](director-skill-v2-3/references/expression-design.md)
+- [逐镜连续性检查](director-skill-v2-3/references/continuity-qc.md)
+- [来源与改编说明](director-skill-v2-3/references/provenance.md)和[上游许可证](director-skill-v2-3/references/upstream-licenses.md)
